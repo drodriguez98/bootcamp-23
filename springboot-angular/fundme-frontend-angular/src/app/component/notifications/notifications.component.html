@@ -1,0 +1,96 @@
+<div id="container">
+
+    <!-- Top projects -->
+  
+    <mat-card class="projects-card">
+  
+      <h1>Unread Notifications</h1>
+  
+      <mat-card-content>
+  
+        <table mat-table [dataSource]="unreadNotifications" *ngIf="unreadNotifications.length > 0; else noUnreadNotifications" class="mat-elevation-z8">
+  
+            <ng-container matColumnDef="createdDate">
+  
+              <th *matHeaderCellDef></th>
+              <td *matCellDef="let unreadNotification"> {{ unreadNotification.createdDate | date:'yyyy/MM/dd' }} </td>
+  
+            </ng-container>    
+  
+            <ng-container matColumnDef="message">
+  
+              <th *matHeaderCellDef></th>
+              <td *matCellDef="let unreadNotification"> {{unreadNotification.message}} </td>
+  
+            </ng-container>
+
+            <ng-container matColumnDef="markAsRead">
+              <th *matHeaderCellDef></th>
+              <td *matCellDef="let unreadNotification">
+                  <button mat-button color="primary" (click)="markNotificationAsRead(unreadNotification)">Mark as Read</button>
+              </td>
+          </ng-container>
+  
+            <tr mat-header-row *matHeaderRowDef="displayedUnreadColumns"></tr>
+            <tr mat-row *matRowDef="let row; columns: displayedUnreadColumns;"></tr>
+
+          </table>
+
+          <ng-template #noUnreadNotifications>
+
+            <div class="no-notifications-message">
+
+              <p>You haven't made any unread notifications yet.</p>
+
+            </div>
+
+          </ng-template>
+  
+        </mat-card-content>
+  
+      </mat-card>
+  
+      <!-- Top donations -->
+  
+    <mat-card class="donations-card">
+  
+      <h1>Read Notifications</h1>
+  
+      <mat-card-content>
+  
+        <table mat-table [dataSource]="readNotifications" *ngIf="readNotifications.length > 0; else noReadNotifications"class="mat-elevation-z8">
+  
+            <ng-container matColumnDef="createdDate">
+  
+              <th *matHeaderCellDef></th>
+              <td *matCellDef="let readNotification"> {{readNotification.createdDate | date:'yyyy/MM/dd' }} </td>
+  
+            </ng-container>     
+  
+            <ng-container matColumnDef="message">
+  
+                <th *matHeaderCellDef></th>
+                <td *matCellDef="let readNotification"> {{readNotification.message}} </td>
+    
+              </ng-container>
+
+            <tr mat-header-row *matHeaderRowDef="displayedReadColumns"></tr>
+            <tr mat-row *matRowDef="let row; columns: displayedReadColumns;"></tr>
+  
+        </table>
+
+        <ng-template #noReadNotifications>
+
+          <div class="no-notifications-message">
+
+            <p>You haven't made any unread notifications yet.</p>
+
+          </div>
+
+        </ng-template>
+  
+      </mat-card-content>
+  
+    </mat-card>
+  
+  </div>
